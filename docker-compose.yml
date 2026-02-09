@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  web-server:
+    build: ./nginx
+    container_name: web-server
+    ports:
+      - "8080:8080"
+      - "8081:8081"
+      - "443:443"
+    networks:
+      - app-network
+
+  tester:
+    build: ./tester
+    container_name: tester
+    # Ensures web server starts before the tester tries to connect
+    depends_on:
+      - web-server
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
